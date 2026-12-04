@@ -1,0 +1,2 @@
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+       60       1      60      10740  cons0     197609 04:04:17 /usr/bin/ps
