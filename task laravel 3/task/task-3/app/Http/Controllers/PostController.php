@@ -12,7 +12,9 @@ class PostController extends Controller
      */
     public function index()
     {
-        //
+        $posts = Post::all();
+
+        return view('posts.index', compact('posts'));
     }
 
     /**
@@ -20,7 +22,7 @@ class PostController extends Controller
      */
     public function create()
     {
-        //
+        return view('posts.create');
     }
 
     /**
@@ -28,7 +30,22 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['required'],
+            'image' => ['nullable', 'image', 'max:2048',  'mimes:jpg,jpeg,png,webp'],
+        ]);
+        if ($request->hasFile('image')) {
+
+            $imagePath = $request->file('image')->store('posts', 'public');
+
+            $validated['image'] = $imagePath;
+        }
+        //    echo $validated['image'];
+        // die('here');
+        Post::create($validated);
+
+        return redirect()->route('posts.index')->with('success', 'تم إضافة البوست بنجاح');
     }
 
     /**

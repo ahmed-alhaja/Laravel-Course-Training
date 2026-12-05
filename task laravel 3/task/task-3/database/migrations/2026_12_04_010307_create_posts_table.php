@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 255);
+            $table->string('name');
             $table->text('description');
-            $table->string('image', 255);
+            $table->string('image');
             $table->timestamps();
         });
     }
