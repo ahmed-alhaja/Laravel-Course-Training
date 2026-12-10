@@ -6,9 +6,7 @@ use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::middleware('...')->group(function () {
-    Route::get('/', fn() => view('index'));
-});
+
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified',])
     ->group(
         function () {

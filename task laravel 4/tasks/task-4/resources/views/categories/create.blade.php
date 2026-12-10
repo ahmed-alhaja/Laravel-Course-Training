@@ -10,11 +10,11 @@
         </div>
 
         <!-- Form Body -->
-        <form action="#" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
+        <form action="{{ route('categories.store') }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
             @csrf
             <!-- Category Name -->
             <div>
-                <label for="name" class="block text-sm font-semibold text-gray-800 mb-1.5">Name</label>
+                <label for="name" class="block text-sm font-semibold text-gray-800 mb-1.5">CategoryName</label>
                 <input type="text" name="name" id="name" placeholder="Enter category name..."
                     class="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
             </div>
@@ -27,8 +27,9 @@
                 <select name="parent_id" id="parent_id"
                     class="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
                     <option value="">-- Main Category (No Parent) --</option>
-                    <option value="1">Electronics</option>
-                    <option value="2">Clothing</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                    @endforeach
                 </select>
             </div>
 

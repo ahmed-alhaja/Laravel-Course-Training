@@ -17,8 +17,12 @@ class CategoryFactory extends Factory
      */
     public function definition(): array
     {
+        $existingParentId = Category::inRandomOrder()->value('id');
         return [
-            //
+            'name' => $this->faker->unique()->words(2, true),
+            'parent_id' => $existingParentId && $this->faker->boolean(60)
+                ? $existingParentId
+                : null,
         ];
     }
 }
