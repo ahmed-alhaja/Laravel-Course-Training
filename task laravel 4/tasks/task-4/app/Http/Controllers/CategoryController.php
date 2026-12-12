@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -77,24 +78,40 @@ class CategoryController extends Controller
     {
         $reqValidated = $request->validate(
             [
-                'name' => 'required|string|max:255',
-                'parent_id' => ['nullable', 'integer', 'exists:categories,id'],
-                'image' => 'image|mimes:jpeg,png,jpg,webp|max:2048',
+                'name' => ['required', 'string', 'max:255'],
+                'parent_id' => [
+                    'nullable',
+                    'integer',
+                    'exists:categories,id',
+                    Rule::notIn([$category->id]),
+                ],
+                'image' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
             ],
             [
                 'name.required' => 'The title field is required.',
                 'name.max' => 'max name is 255.',
+                'parent_id.not_in' => 'A category cannot be its own parent.',
                 'image.image' => 'The file must be an image.',
                 'image.mimes' => 'The image must be a file of type: jpeg, png, jpg, webp.',
                 'image.max' => 'The image size must not exceed 2MB.',
             ]
         );
-        $imagePath = $request->file('image')->store('images/categories', 'public');
-        if ($imagePath) {
-            $reqValidated['image'] = $imagePath;
+
+        if ($request->hasFile('image')) {
+            if ($category->image && Storage::disk('public')->exists($category->image)) {
+                Storage::disk('public')->delete($category->image);
+            }
+
+            $reqValidated['image'] = $request->file('image')->store('images/categories', 'public');
+        } else {
+            unset($reqValidated['image']);
         }
+
         $category->update($reqValidated);
-        return redirect()->route('categories.index')->with('success', 'Category updated successfully.');
+
+        return redirect()
+            ->route('categories.index')
+            ->with('success', 'Category updated successfully.');
     }
 
     /**

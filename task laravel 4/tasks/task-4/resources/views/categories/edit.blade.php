@@ -10,8 +10,10 @@
         </div>
 
         <!-- Form Body -->
-        <form action="{{ route('categories.store') }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
+        <form action="{{ route('categories.update', $category->id) }}" method="POST" enctype="multipart/form-data"
+            class="p-6 space-y-5">
             @csrf
+            @method('PATCH')
             <!-- Category Name -->
             <div>
                 <label for="name" class="block text-sm font-semibold text-gray-800 mb-1.5">CategoryName</label>
@@ -29,7 +31,7 @@
                     class="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
                     <option value="">-- Main Category (No Parent) --</option>
                     @foreach ($categories as $category)
-                        <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                        <option value="{{ $category->id }}">{{ $category->name }}</option>
                     @endforeach
                 </select>
             </div>

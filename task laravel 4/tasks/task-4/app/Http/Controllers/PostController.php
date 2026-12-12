@@ -12,7 +12,7 @@ class PostController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
+    { 
         $posts = Post::latest()->paginate(5);
         return view('posts.index', compact('posts'));
     }
