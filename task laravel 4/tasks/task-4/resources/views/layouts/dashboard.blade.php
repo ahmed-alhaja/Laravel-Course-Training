@@ -10,23 +10,12 @@
     @stack('styles')
 </head>
 
-<body class="bg-stone-200/70 text-gray-800">
+<body class="h-screen overflow-hidden bg-stone-200/70 text-gray-800">
 
-    <!-- Burgundy Flash Alert -->
-    @session('success')
-        <div class="mb-5 flex items-center gap-3 p-4 bg-rose-950 border border-rose-900 border-l-4 border-l-amber-500 rounded-lg shadow-sm text-sm text-stone-100"
-            role="alert">
-            <svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span class="font-medium tracking-wide">{{ $value }}</span>
-        </div>
-    @endsession
-    <div class="flex min-h-screen">
+    <div class="flex h-screen overflow-hidden">
 
         <!-- Sidebar -->
-        <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0">
+        <aside class="h-screen w-64 bg-gray-900 text-white flex flex-col shrink-0">
             <!-- Brand / Logo (Caramel Accent) -->
             <div class="p-5 border-b border-gray-800 flex items-center justify-center gap-2.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
@@ -36,7 +25,7 @@
             </div>
 
             <!-- Sidebar Navigation -->
-            <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+            <nav class="flex-1 min-h-0 p-4 space-y-1.5 overflow-y-auto">
                 <!-- Home -->
                 <a href="{{ url('/') }}"
                     class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition {{ request()->is('/') ? 'bg-amber-600 text-white shadow-sm' : 'text-gray-300 hover:bg-gray-800 hover:text-amber-300' }}">
@@ -88,10 +77,10 @@
         </aside>
 
         <!-- Main Wrapper -->
-        <div class="flex-1 flex flex-col min-w-0">
+        <div class="flex-1 flex flex-col min-w-0 min-h-0">
             <!-- Top Header (Dark Navy + Caramel Accents) -->
             <header
-                class="bg-gray-900 border-b border-gray-800 border-l border-l-gray-800 px-6 py-4 flex items-center justify-between gap-4">
+                class="shrink-0 bg-gray-900 border-b border-gray-800 border-l border-l-gray-800 px-6 py-4 flex items-center justify-between gap-4">
                 <!-- Left Side: Page Title & Top Links -->
                 <div class="flex items-center gap-6">
                     <h1 class="text-base font-bold tracking-wide text-amber-400">
@@ -152,7 +141,20 @@
             </header>
 
             <!-- Dynamic Page Content -->
-            <main class="flex-1 p-6">
+            <main class="flex-1 min-h-0 overflow-y-auto p-6">
+                <!-- Burgundy Flash Alert -->
+                @session('success')
+                    <div class="mb-5 flex items-center gap-3 p-4 bg-rose-950 border border-rose-900 border-l-4 border-l-amber-500 rounded-lg shadow-sm text-sm text-stone-100"
+                        role="alert">
+                        <svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 01-18 0z" />
+                        </svg>
+                        <span class="font-medium tracking-wide">{{ $value }}</span>
+                    </div>
+                @endsession
+
                 <!-- Top Row: Dark Navy Breadcrumb Bar + Create Button -->
                 <div
                     class="mb-6 flex items-center justify-between bg-gray-900 px-5 py-3.5 rounded-lg shadow-sm border border-gray-800">
