@@ -78,6 +78,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
 
                 <!-- Post 1 -->
+
                 @foreach ($posts->take(3) as $post)
                     <article
                         class="bg-white rounded-2xl overflow-hidden border border-[#E9DFD2]
@@ -85,8 +86,14 @@
                             hover:border-[#702D43] transition duration-300 group">
 
                         <div class="relative overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" alt="Programming"
-                                class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+                            @if ($post->image)
+                                <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->name }}"
+                                    class="w-full h-full object-cover">
+                            @else
+                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+                                    alt="Programming"
+                                    class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+                            @endif
 
                             <span
                                 class="absolute top-4 left-4 bg-[#172235] text-[#E5B879]

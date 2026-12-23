@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -11,9 +12,12 @@ class PostController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    { 
-        $posts = Post::latest()->paginate(5);
+    public function index() 
+    {
+        $posts = Post::with('user')
+            ->inRandomOrder()
+            ->get();
+        // dd($posts->toArray());
         return view('posts.index', compact('posts'));
     }
 
@@ -65,7 +69,7 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        //
+        return view('posts.edit', compact('post'));
     }
 
     /**
@@ -73,7 +77,37 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-        //
+        // dd($request->all());
+        // die;
+        $validated = $request->validate(
+            [
+                'title' => 'required|string|max:255',
+                'description' => 'required|string',
+                'image' => 'image|mimes:jpeg,png,jpg,webp|max:2048',
+            ],
+            [
+                'title.required' => 'The title field is required.',
+                'description.required' => 'The description field is required.',
+                'image.image' => 'The file must be an image.',
+                'image.mimes' => 'The image must be a file of type: jpeg, png, jpg, webp.',
+                'image.max' => 'The image size must not exceed 2MB.',
+            ]
+        );
+
+        if ($request->hasFile('image')) {
+
+            if ($post->getRawOriginal('image')) {
+                if ($post->image && Storage::disk('public')->exists($post->getRawOriginal('image'))) {
+                    Storage::disk('public')->delete($post->getRawOriginal('image'));
+                }
+            }
+
+            $imagePath = $request->file('image')->store('images/posts', 'public');
+            $validated['image'] = $imagePath;
+        }
+        $post->update($validated);
+        return redirect(request('return_url', route('posts.index')))
+            ->with('success', 'Post updated successfully.');
     }
 
     /**

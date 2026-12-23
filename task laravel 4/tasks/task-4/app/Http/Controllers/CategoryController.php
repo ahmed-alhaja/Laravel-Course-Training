@@ -30,28 +30,36 @@ class CategoryController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, Category $category)
     {
-        $reqValidated = $request->validate(
-            [
-                'name' => 'required|string|max:255',
-                'parent_id' => ['nullable', 'integer', 'exists:categories,id'],
-                'image' => 'image|mimes:jpeg,png,jpg,webp|max:2048',
-            ],
-            [
-                'name.required' => 'The title field is required.',
-                'name.max' => 'max name is 255.',
-                'image.image' => 'The file must be an image.',
-                'image.mimes' => 'The image must be a file of type: jpeg, png, jpg, webp.',
-                'image.max' => 'The image size must not exceed 2MB.',
-            ]
-        );
-        $imagePath = $request->file('image')->store('images/categories', 'public');
-        if ($imagePath) {
+            $reqValidated = $request->validate(
+                [
+                    'name' => 'required|string|max:255',
+                    'parent_id' => ['nullable', 'integer', 'exists:categories,id'],
+                    'image' => 'image|mimes:jpeg,png,jpg,webp|max:2048',
+                ],
+                [
+                    'name.required' => 'The title field is required.',
+                    'name.max' => 'max name is 255.',
+                    'image.image' => 'The file must be an image.',
+                    'image.mimes' => 'The image must be a file of type: jpeg, png, jpg, webp.',
+                    'image.max' => 'The image size must not exceed 2MB.',
+                ]
+            );
+        if ($request->hasFile('image')) {
+
+            if ($category->getRawOriginal('image')) {
+                if ($category->image && Storage::disk('public')->exists($category->getRawOriginal('image'))) {
+                    Storage::disk('public')->delete($category->getRawOriginal('image'));
+                }
+            }
+
+            $imagePath = $request->file('image')->store('images/categories', 'public');
             $reqValidated['image'] = $imagePath;
         }
-        Category::create($reqValidated);
-        return redirect()->route('categories.index')->with('success', 'Category created successfully.');
+            Category::create($reqValidated);
+            
+            return redirect()->route('categories.index')->with('success', 'Category created successfully.');
     }
 
     /**
